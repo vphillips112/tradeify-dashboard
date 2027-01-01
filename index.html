@@ -75,4 +75,25 @@ button{padding:13px;border:0;border-radius:8px;margin:5px;font-weight:bold}
 <p class="label">This dashboard is not connected to Tradeify, TradeSea or Rithmic. No live orders are placed.</p>
 
 </body>
+  <div class="card">
+<h3>RITHMIC CONNECTION</h3>
+<p id="connectionStatus" class="status">BACKEND NOT CONNECTED</p>
+
+<label>Account</label>
+<select id="account">
+<option>Account 1</option>
+<option>Account 2</option>
+<option>Account 3</option>
+<option>Account 4</option>
+<option>Account 5</option>
+</select>
+
+<p>Connection: Pending</p>
+<p>Market data: Offline</p>
+<p>Order execution: Disabled</p>
+
+<button onclick="document.getElementById('connectionStatus').innerText='CONNECTION NOT AVAILABLE — BACKEND REQUIRED'">
+Test connection
+</button>
+</div>
 </html>
