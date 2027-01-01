@@ -76,6 +76,42 @@ button{padding:13px;border:0;border-radius:8px;margin:5px;font-weight:bold}
 
 </body>
   <div class="card">
+<h3>ACCOUNT MONITORING</h3>
+
+<p>Selected account: <strong id="selectedAccount">Account 1</strong></p>
+
+<div class="label">Account balance</div>
+<div class="value">NOT CONNECTED</div>
+
+<div class="label">Daily profit / loss</div>
+<div class="value">NOT CONNECTED</div>
+
+<div class="label">Open positions</div>
+<div class="value">NOT CONNECTED</div>
+
+<hr>
+
+<h3>MARKET MONITORING</h3>
+<p>MNQ: Waiting for Rithmic</p>
+<p>MYM: Waiting for Rithmic</p>
+<p>MGC: Waiting for Rithmic</p>
+<p>NQ: DISABLED</p>
+
+<hr>
+
+<h3>DAILY RISK PROTECTION</h3>
+<p>Maximum trade risk: $200</p>
+<p>Daily loss limit: $400</p>
+<p>Consecutive losses allowed: 2</p>
+<p class="status">LIVE PROTECTION NOT ACTIVE</p>
+</div>
+
+<script>
+document.getElementById("account").addEventListener("change", function() {
+  document.getElementById("selectedAccount").innerText = this.value;
+});
+</script>
+  <div class="card">
 <h3>RITHMIC CONNECTION</h3>
 <p id="connectionStatus" class="status">BACKEND NOT CONNECTED</p>
 
