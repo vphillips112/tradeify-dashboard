@@ -1,77 +1,92 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
-  <title>Tradeify Bot Control</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#25344a;--muted:#9aabc1;--text:#eef4fb;--green:#2bc48a;--red:#ff647c;--amber:#f6bd60}
-    *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#080e19 60%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    main{max-width:980px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}.pill{border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:var(--amber);font-size:12px}
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.card{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
-    .label{font-size:12px;color:var(--muted)}.value{font-size:25px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
-    .section{margin-top:16px}.section h2{font-size:16px;margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
-    button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#2563eb;color:white}.danger{background:#b4233b;color:white}.secondary{background:#23334b;color:#eaf2fc}
-    button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap}.notice{background:#332818;border:1px solid #705326;color:#ffdda0;padding:13px;border-radius:12px;font-size:13px;line-height:1.45}
-    .status{display:inline-flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}
-    footer{color:var(--muted);font-size:12px;line-height:1.5;margin-top:22px}
-    @media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.value{font-size:22px}main{padding-top:18px}}
-  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Tradeify Bot Control</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif;padding:18px}
+h1{font-size:25px;margin:8px 0}
+h2{font-size:18px;margin:0 0 14px}
+p{color:#aab6c8;font-size:13px}
+.card{background:#1b293b;padding:17px;border-radius:14px;margin:14px 0;border:1px solid #34445a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:#26364a;padding:12px;border-radius:10px}
+.metric small{color:#aab6c8}
+.metric strong{display:block;font-size:19px;margin-top:7px}
+button{border:0;border-radius:9px;padding:13px;color:white;background:#2675db;font-weight:bold;width:100%;margin-top:9px}
+.stop{background:#bd3434}
+.green{color:#58d68d}
+.yellow{color:#f5c451}
+input{width:75px;padding:8px;border-radius:7px;border:0}
+.market{display:inline-block;background:#26364a;padding:9px 12px;border-radius:8px;margin:4px}
+.status{color:#f5c451;font-weight:bold}
+</style>
 </head>
 <body>
-<main>
-  <div class="top">
-    <div><h1>Tradeify Bot Control</h1><div class="sub">150K Select Flex · Rithmic · NQ / MNQ / MYM</div></div>
-    <span class="pill"><span class="dot"></span> DEMO · NOT CONNECTED</span>
-  </div>
-  <div class="notice" style="margin-top:18px">
-    This is a local interface preview. It is not connected to Rithmic or Tradeify, and its controls do not place, cancel, or flatten live orders. Connect a secured, approved backend before enabling real actions.
-  </div>
-  <div class="grid">
-    <div class="card"><div class="label">Net P&amp;L today</div><div class="value green" id="pnl">$0.00</div></div>
-    <div class="card"><div class="label">Open positions</div><div class="value" id="positions">0</div></div>
-    <div class="card"><div class="label">Risk per trade cap</div><div class="value">$200</div></div>
-    <div class="card"><div class="label">Bot state</div><div class="value amber" id="botstate">PAUSED</div></div>
-  </div>
-  <section class="card section">
-    <h2>Connection health</h2>
-    <div class="row"><span>Execution gateway</span><strong class="amber">Not connected</strong></div>
-    <div class="row"><span>Market data</span><strong class="amber">Demo feed</strong></div>
-    <div class="row"><span>Last account sync</span><strong>—</strong></div>
-    <div class="row"><span>Trading permissions</span><strong>Disabled</strong></div>
-  </section>
-  <section class="card section">
-    <h2>Market watch</h2>
-    <div class="row"><span>NQ · E-mini Nasdaq</span><strong>—</strong></div>
-    <div class="row"><span>MNQ · Micro Nasdaq</span><strong>—</strong></div>
-    <div class="row"><span>MYM · Micro Dow</span><strong>—</strong></div>
-  </section>
-  <section class="card section">
-    <h2>Bot controls</h2>
-    <div class="row"><span>Automated trading</span><strong class="amber">Unavailable in preview</strong></div>
-    <div class="actions">
-      <button class="secondary" disabled>Start bot</button>
-      <button class="secondary" disabled>Pause entries</button>
-      <button class="danger" disabled>Emergency flatten</button>
-    </div>
-    <p class="sub">Controls stay disabled until authenticated API endpoints, account reconciliation and broker-side order handling have been implemented and tested.</p>
-  </section>
-  <section class="card section">
-    <h2>Risk protection</h2>
-    <div class="row"><span>Per-trade maximum</span><strong>$200</strong></div>
-    <div class="row"><span>Internal daily stop (provisional)</span><strong>$400</strong></div>
-    <div class="row"><span>Max consecutive losses</span><strong>2</strong></div>
-    <div class="row"><span>Max trades per session</span><strong>4</strong></div>
-    <div class="row"><span>Drawdown guard</span><strong class="amber">Awaiting live account sync</strong></div>
-  </section>
-  <footer>Security requirements before live use: HTTPS only, individual authentication, MFA, short-lived tokens, server-side authorization, audit logs, request signing/replay protection, and independent server-side risk checks. Never put Rithmic credentials or API secrets in this web page or iPhone app.</footer>
-</main>
+<h1>TRADEIFY BOT</h1>
+<p>Five-account control dashboard</p>
+
+<div class="card">
+<h2>System status</h2>
+<p class="status" id="status">NOT CONNECTED – DEMO MODE</p>
+<p>No live orders are being placed.</p>
+<button onclick="alert('Live connection is not configured yet.')">Connection status</button>
+</div>
+
+<div class="card">
+<h2>Account overview</h2>
+<div id="accounts" class="grid"></div>
+</div>
+
+<div class="card">
+<h2>Trading markets</h2>
+<span class="market">MNQ</span>
+<span class="market">MYM</span>
+<span class="market">MGC</span>
+<p>NQ (E-mini Nasdaq): Disabled</p>
+</div>
+
+<div class="card">
+<h2>Risk protection</h2>
+<div class="grid">
+<div class="metric"><small>Risk per trade</small><strong>$200</strong></div>
+<div class="metric"><small>Daily loss limit</small><strong>$400</strong></div>
+<div class="metric"><small>Maximum losing trades</small><strong>2</strong></div>
+<div class="metric"><small>Minimum reward/risk</small><strong>1:2</strong></div>
+</div>
+<p>MNQ: 1–4 contracts maximum</p>
+<p>MYM: 1 contract maximum</p>
+<p>MGC: 1–2 contracts maximum</p>
+<p>Actual quantity must be calculated from stop distance and risk.</p>
+</div>
+
+<div class="card">
+<h2>Trading sessions</h2>
+<p>Asian · London · New York</p>
+<p>Strategies: ORB · VWAP · 200 EMA · Liquidity sweeps · DOM · Footprint</p>
+<p>Major news: No new entries. Existing positions remain protected by stops.</p>
+</div>
+
+<div class="card">
+<h2>Bot controls – demo only</h2>
+<button onclick="alert('Bot cannot trade until backend and Rithmic connection are configured.')">Start bot</button>
+<button class="stop" onclick="alert('Demo emergency stop selected. No live orders are connected.')">Emergency stop</button>
+<p>These buttons do not control live orders yet.</p>
+</div>
+
+<p>Tradeify Bot · Private trading control project</p>
+
 <script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const accounts=document.getElementById('accounts');
+for(let i=1;i<=5;i++){
+ const card=document.createElement('div');
+ card.className='metric';
+ card.innerHTML='<small>Account '+i+'</small><strong>150K</strong><p>Balance: Demo</p><p>P&L: Demo</p><p class="yellow">'+(i===1?'TEST ACCOUNT':'NOT ACTIVATED')+'</p>';
+ accounts.appendChild(card);
 }
 </script>
-</body></html>
+</body>
+</html>
