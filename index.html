@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <title>Tradeify Bot Control</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#25344a;--muted:#9aabc1;--text:#eef4fb;--green:#2bc48a;--red:#ff647c;--amber:#f6bd60}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#080e19 60%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:980px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}.pill{border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:var(--amber);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.card{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+    .label{font-size:12px;color:var(--muted)}.value{font-size:25px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+    .section{margin-top:16px}.section h2{font-size:16px;margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+    button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#2563eb;color:white}.danger{background:#b4233b;color:white}.secondary{background:#23334b;color:#eaf2fc}
+    button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap}.notice{background:#332818;border:1px solid #705326;color:#ffdda0;padding:13px;border-radius:12px;font-size:13px;line-height:1.45}
+    .status{display:inline-flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}
+    footer{color:var(--muted);font-size:12px;line-height:1.5;margin-top:22px}
+    @media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.value{font-size:22px}main{padding-top:18px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><h1>Tradeify Bot Control</h1><div class="sub">150K Select Flex · Rithmic · NQ / MNQ / MYM</div></div>
+    <span class="pill"><span class="dot"></span> DEMO · NOT CONNECTED</span>
+  </div>
+  <div class="notice" style="margin-top:18px">
+    This is a local interface preview. It is not connected to Rithmic or Tradeify, and its controls do not place, cancel, or flatten live orders. Connect a secured, approved backend before enabling real actions.
+  </div>
+  <div class="grid">
+    <div class="card"><div class="label">Net P&amp;L today</div><div class="value green" id="pnl">$0.00</div></div>
+    <div class="card"><div class="label">Open positions</div><div class="value" id="positions">0</div></div>
+    <div class="card"><div class="label">Risk per trade cap</div><div class="value">$200</div></div>
+    <div class="card"><div class="label">Bot state</div><div class="value amber" id="botstate">PAUSED</div></div>
+  </div>
+  <section class="card section">
+    <h2>Connection health</h2>
+    <div class="row"><span>Execution gateway</span><strong class="amber">Not connected</strong></div>
+    <div class="row"><span>Market data</span><strong class="amber">Demo feed</strong></div>
+    <div class="row"><span>Last account sync</span><strong>—</strong></div>
+    <div class="row"><span>Trading permissions</span><strong>Disabled</strong></div>
+  </section>
+  <section class="card section">
+    <h2>Market watch</h2>
+    <div class="row"><span>NQ · E-mini Nasdaq</span><strong>—</strong></div>
+    <div class="row"><span>MNQ · Micro Nasdaq</span><strong>—</strong></div>
+    <div class="row"><span>MYM · Micro Dow</span><strong>—</strong></div>
+  </section>
+  <section class="card section">
+    <h2>Bot controls</h2>
+    <div class="row"><span>Automated trading</span><strong class="amber">Unavailable in preview</strong></div>
+    <div class="actions">
+      <button class="secondary" disabled>Start bot</button>
+      <button class="secondary" disabled>Pause entries</button>
+      <button class="danger" disabled>Emergency flatten</button>
+    </div>
+    <p class="sub">Controls stay disabled until authenticated API endpoints, account reconciliation and broker-side order handling have been implemented and tested.</p>
+  </section>
+  <section class="card section">
+    <h2>Risk protection</h2>
+    <div class="row"><span>Per-trade maximum</span><strong>$200</strong></div>
+    <div class="row"><span>Internal daily stop (provisional)</span><strong>$400</strong></div>
+    <div class="row"><span>Max consecutive losses</span><strong>2</strong></div>
+    <div class="row"><span>Max trades per session</span><strong>4</strong></div>
+    <div class="row"><span>Drawdown guard</span><strong class="amber">Awaiting live account sync</strong></div>
+  </section>
+  <footer>Security requirements before live use: HTTPS only, individual authentication, MFA, short-lived tokens, server-side authorization, audit logs, request signing/replay protection, and independent server-side risk checks. Never put Rithmic credentials or API secrets in this web page or iPhone app.</footer>
+</main>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
