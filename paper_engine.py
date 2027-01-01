@@ -3,6 +3,7 @@ Tradeify paper-trading risk engine.
 SIMULATION ONLY: no broker connection, no live orders, no market-data feed.
 """
 from dataclasses import dataclass, asdict
+import json
 from typing import Optional
 
 @dataclass
