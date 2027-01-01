@@ -1,92 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Tradeify Bot Control</title>
+<title>Tradeify Bot Monitor</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif;padding:18px}
-h1{font-size:25px;margin:8px 0}
-h2{font-size:18px;margin:0 0 14px}
-p{color:#aab6c8;font-size:13px}
-.card{background:#1b293b;padding:17px;border-radius:14px;margin:14px 0;border:1px solid #34445a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.metric{background:#26364a;padding:12px;border-radius:10px}
-.metric small{color:#aab6c8}
-.metric strong{display:block;font-size:19px;margin-top:7px}
-button{border:0;border-radius:9px;padding:13px;color:white;background:#2675db;font-weight:bold;width:100%;margin-top:9px}
-.stop{background:#bd3434}
-.green{color:#58d68d}
-.yellow{color:#f5c451}
-input{width:75px;padding:8px;border-radius:7px;border:0}
-.market{display:inline-block;background:#26364a;padding:9px 12px;border-radius:8px;margin:4px}
-.status{color:#f5c451;font-weight:bold}
+body{background:#101827;color:white;font-family:Arial;margin:0;padding:18px}
+h1{color:#38bdf8}
+.card{background:#1e293b;padding:16px;margin:12px 0;border-radius:12px}
+.label{color:#94a3b8;font-size:13px}
+.value{font-size:23px;font-weight:bold;margin-top:6px}
+.status{color:#facc15;font-weight:bold}
+button{padding:13px;border:0;border-radius:8px;margin:5px;font-weight:bold}
+.stop{background:#ef4444;color:white}
+.start{background:#22c55e;color:#07130a}
+.disabled{color:#64748b}
 </style>
 </head>
 <body>
+
 <h1>TRADEIFY BOT</h1>
-<p>Five-account control dashboard</p>
+<p>150K SELECT FLEX | ACCOUNT 1 OF 5</p>
 
 <div class="card">
-<h2>System status</h2>
-<p class="status" id="status">NOT CONNECTED – DEMO MODE</p>
-<p>No live orders are being placed.</p>
-<button onclick="alert('Live connection is not configured yet.')">Connection status</button>
-</div>
-
-<div class="card">
-<h2>Account overview</h2>
-<div id="accounts" class="grid"></div>
+<div class="label">SYSTEM CONNECTION</div>
+<div class="value status">NOT CONNECTED</div>
+<p>Rithmic: Offline</p>
+<p>TradeSea: Offline</p>
+<p>Market data: Not connected</p>
 </div>
 
 <div class="card">
-<h2>Trading markets</h2>
-<span class="market">MNQ</span>
-<span class="market">MYM</span>
-<span class="market">MGC</span>
-<p>NQ (E-mini Nasdaq): Disabled</p>
+<h3>ACCOUNT MONITOR</h3>
+<div class="label">Account balance</div>
+<div class="value">Not connected</div>
+<div class="label">Daily profit / loss</div>
+<div class="value">Not available</div>
+<div class="label">Open positions</div>
+<div class="value">0 — Not connected</div>
 </div>
 
 <div class="card">
-<h2>Risk protection</h2>
-<div class="grid">
-<div class="metric"><small>Risk per trade</small><strong>$200</strong></div>
-<div class="metric"><small>Daily loss limit</small><strong>$400</strong></div>
-<div class="metric"><small>Maximum losing trades</small><strong>2</strong></div>
-<div class="metric"><small>Minimum reward/risk</small><strong>1:2</strong></div>
-</div>
-<p>MNQ: 1–4 contracts maximum</p>
-<p>MYM: 1 contract maximum</p>
-<p>MGC: 1–2 contracts maximum</p>
-<p>Actual quantity must be calculated from stop distance and risk.</p>
+<h3>TRADING MARKETS</h3>
+<p>MNQ — Enabled</p>
+<p>MYM — Enabled</p>
+<p>MGC — Enabled</p>
+<p class="disabled">NQ — DISABLED</p>
 </div>
 
 <div class="card">
-<h2>Trading sessions</h2>
-<p>Asian · London · New York</p>
-<p>Strategies: ORB · VWAP · 200 EMA · Liquidity sweeps · DOM · Footprint</p>
-<p>Major news: No new entries. Existing positions remain protected by stops.</p>
+<h3>RISK PROTECTION</h3>
+<p>Maximum risk per trade: $200</p>
+<p>Daily loss limit: $400</p>
+<p>Maximum consecutive losses: 2</p>
+<p>Minimum reward/risk: 1:2</p>
+<p>Contract limits: MNQ 4 | MYM 1 | MGC 2</p>
 </div>
 
 <div class="card">
-<h2>Bot controls – demo only</h2>
-<button onclick="alert('Bot cannot trade until backend and Rithmic connection are configured.')">Start bot</button>
-<button class="stop" onclick="alert('Demo emergency stop selected. No live orders are connected.')">Emergency stop</button>
-<p>These buttons do not control live orders yet.</p>
+<h3>STRATEGIES</h3>
+<p>Opening Range Breakout</p>
+<p>VWAP</p>
+<p>200 EMA</p>
+<p>Liquidity sweeps</p>
+<p>DOM / Footprint confirmation where available</p>
 </div>
 
-<p>Tradeify Bot · Private trading control project</p>
+<div class="card">
+<h3>BOT CONTROL</h3>
+<p id="message" class="status">SIMULATION ONLY — NO LIVE TRADING</p>
+<button class="start" onclick="document.getElementById('message').innerText='DEMO PREVIEW — NO ORDERS PLACED'">Preview</button>
+<button class="stop" onclick="document.getElementById('message').innerText='DEMO STOP SELECTED — NO LIVE ORDERS'">Emergency stop</button>
+</div>
 
-<script>
-const accounts=document.getElementById('accounts');
-for(let i=1;i<=5;i++){
- const card=document.createElement('div');
- card.className='metric';
- card.innerHTML='<small>Account '+i+'</small><strong>150K</strong><p>Balance: Demo</p><p>P&L: Demo</p><p class="yellow">'+(i===1?'TEST ACCOUNT':'NOT ACTIVATED')+'</p>';
- accounts.appendChild(card);
-}
-</script>
+<p class="label">This dashboard is not connected to Tradeify, TradeSea or Rithmic. No live orders are placed.</p>
+
 </body>
 </html>
