@@ -1,0 +1,34 @@
+TRADEIFY PAPER-TRADING ENGINE
+
+IMPORTANT: SIMULATION ONLY
+
+This project is a paper-trading risk engine.
+It is NOT connected to Tradeify, TradeSea, Rithmic,
+live market data, or live order execution.
+
+ENABLED MARKETS
+- MNQ: maximum 4 contracts
+- MYM: maximum 1 contract
+- MGC: maximum 2 contracts
+- NQ: disabled
+
+RISK SETTINGS
+- Maximum risk per trade: $200
+- Daily loss limit: $400
+- Stop trading after 2 consecutive losses
+- Minimum reward-to-risk ratio: 1:2
+- Prefer 1:3 when conditions allow
+
+SAFETY
+- Skip a trade if one contract exceeds the risk limit.
+- Do not exceed the contract limits.
+- Stop trading when a risk limit is reached.
+- Test everything in simulation before considering live use.
+
+IMPORTANT NOTES
+Contract point values are approximate and must be verified.
+Fees, slippage and market conditions are not included.
+
+This project does not place real trades.
+Never put passwords, API keys or account credentials
+in this public GitHub repository.
